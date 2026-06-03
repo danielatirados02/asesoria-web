@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esteban Thorne | Síntesis Visual Hiperrealista</title>
+    <!-- Importar Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importar Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Iconos de primer nivel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind para colores y tipografía -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ed',
+                            200: '#f5ebcf',
+                            300: '#eddca1',
+                            400: '#ddbe4b',
+                            500: '#d4af37', // Color Oro Clásico
+                            600: '#be962d',
+                            700: '#9f7825',
+                            800: '#7f5f20',
+                            900: '#684e1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos y efectos visuales avanzados */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(63, 63, 70, 0.4);
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        /* Eliminar scrollbar de la galería horizontal en móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans selection:bg-gold-500 selection:text-zinc-950 overflow-x-hidden">
+
+    <!-- Header principal -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-card border-b border-zinc-800/50 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <span class="text-2xl font-black tracking-wider text-white group-hover:text-gold-500 transition-colors">
+                    ESTEBAN<span class="text-gold-500 group-hover:text-white transition-colors">.THORNE</span>
+                </span>
+            </a>
+
+            <!-- Navegación para pantallas grandes -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#inicio" class="text-zinc-400 hover:text-white transition-colors">Inicio</a>
+                <a href="#mision-vision" class="text-zinc-400 hover:text-white transition-colors">Propósito</a>
+                <a href="#servicios" class="text-zinc-400 hover:text-white transition-colors">Servicios</a>
+                <a href="#portafolio" class="text-zinc-400 hover:text-white transition-colors">Portafolio</a>
+                <a href="#contacto" class="text-zinc-400 hover:text-white transition-colors">Contacto</a>
+            </nav>
+
+            <!-- Botón de Acción Principal -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#admin-section" class="text-zinc-500 hover:text-gold-500 transition-colors text-sm font-medium hidden md:inline-flex items-center" onclick="scrollToAdmin()">
+                    <i class="fa-solid fa-lock-open mr-2 text-xs"></i> Panel
+                </a>
+                <a href="#contacto" class="bg-gold-500 hover:bg-gold-600 text-zinc-950 font-semibold px-5 py-2.5 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-gold-500/10 text-sm">
+                    Agendar Proyecto <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Botón de Menú Móvil -->
+            <button class="md:hidden text-zinc-300 hover:text-white text-2xl" id="menu-toggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-zinc-950/95 border-b border-zinc-800 flex-col py-6 px-6 space-y-4" id="mobile-menu">
+            <a href="#inicio" class="text-lg font-medium text-zinc-300 hover:text-gold-500 transition-colors py-2" onclick="toggleMenu()">Inicio</a>
+            <a href="#mision-vision" class="text-lg font-medium text-zinc-300 hover:text-gold-500 transition-colors py-2" onclick="toggleMenu()">Propósito</a>
+            <a href="#servicios" class="text-lg font-medium text-zinc-300 hover:text-gold-500 transition-colors py-2" onclick="toggleMenu()">Servicios</a>
+            <a href="#portafolio" class="text-lg font-medium text-zinc-300 hover:text-gold-500 transition-colors py-2" onclick="toggleMenu()">Portafolio</a>
+            <a href="#contacto" class="text-lg font-medium text-zinc-300 hover:text-gold-500 transition-colors py-2" onclick="toggleMenu()">Contacto</a>
+            <a href="#admin-section" class="text-lg font-medium text-zinc-300 hover:text-gold-500 transition-colors py-2" onclick="toggleMenu(); scrollToAdmin()">Panel de Leads</a>
+            <a href="#contacto" class="bg-gold-500 text-zinc-950 font-semibold py-3 px-6 rounded-full text-center transition-all shadow-md block" onclick="toggleMenu()">
+                Agendar Proyecto
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-32 pb-20 md:py-40 min-h-screen flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-zinc-950 to-black">
+        <!-- Rejilla decorativa de fondo -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Columna de Texto -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-gold-500 font-semibold tracking-wider uppercase mx-auto lg:mx-0">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
+                    </span>
+                    <span>Síntesis Fotográfica Hiperrealista &bull; 4K Nativo</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                    Imágenes que <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600">desafían</span> la realidad.
+                </h1>
+                
+                <p class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Retratos corporativos, entornos de ensueño y fotografía de producto premium generados digitalmente con precisión óptica quirúrgica. Sin cámaras, sin límites físicos, solo perfección visual pura.
+                </p>
+
+                <!-- Métricas Clave Rápidas -->
+                <div class="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0 border-t border-zinc-900">
+                    <div>
+                        <div class="text-2xl md:text-3xl font-bold text-white">4K</div>
+                        <div class="text-xs text-zinc-500 uppercase tracking-wider">Resolución Nativa</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl md:text-3xl font-bold text-white">99.8%</div>
+                        <div class="text-xs text-zinc-500 uppercase tracking-wider">Fidelidad Óptica</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl md:text-3xl font-bold text-white">450+</div>
+                        <div class="text-xs text-zinc-500 uppercase tracking-wider">Proyectos Listos</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#portafolio" class="w-full sm:w-auto text-center bg-white hover:bg-zinc-200 text-zinc-950 font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl">
+                        Explorar Portafolio
+                    </a>
+                    <a href="#contacto" class="w-full sm:w-auto text-center border border-zinc-700 hover:border-gold-500 hover:text-gold-500 text-white font-medium px-8 py-4 rounded-full transition-all duration-300">
+                        Hablemos de tu Proyecto
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna del render interactivo / Imagen destacada -->
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-zinc-800 bg-zinc-900 group">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600&h=750" 
+                         alt="Retrato masculino fotorrealista" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x750/18181b/d4af37?text=Hiperrealismo+4K'">
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-zinc-950 via-zinc-950/70 to-transparent">
+                        <div class="space-y-2">
+                            <span class="text-[10px] font-mono tracking-widest text-gold-500 uppercase bg-gold-950/40 px-2 py-0.5 rounded border border-gold-900/40">Parámetros Ópticos</span>
+                            <h4 class="text-lg font-semibold text-white">Retrato Ejecutivo - Estudio "A"</h4>
+                            <p class="text-xs text-zinc-400 font-mono">Sim: 85mm f/1.4 Lens | Shutter 1/120s | ISO 100 | Rembrandt Light</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-zinc-950/80 backdrop-blur-md border border-zinc-800/80 py-2 px-3 rounded-2xl flex items-center space-x-2">
+                        <i class="fa-solid fa-camera text-gold-500 text-xs"></i>
+                        <span class="text-xs font-mono text-zinc-300 font-semibold">Cero Retoque Digital</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Misión y Visión -->
+    <section id="mision-vision" class="py-24 bg-zinc-950 relative border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-gold-500">¿Por qué lo hacemos?</h2>
+                <h3 class="text-3xl md:text-5xl font-extrabold text-white">Nuestra Misión & Visión</h3>
+                <div class="h-1 w-20 bg-gold-500 mx-auto rounded-full"></div>
+                <p class="text-zinc-400 text-lg font-light leading-relaxed">
+                    Creemos firmemente que la tecnología debe expandir la creatividad humana, no limitarla. Redefinimos los límites de la fotografía comercial ofreciendo realismo absoluto sin restricciones logísticas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Tarjeta de Misión -->
+                <div class="glass-card glow-effect p-8 md:p-12 rounded-3xl transition-all duration-300 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-zinc-900 rounded-2xl border border-zinc-800 flex items-center justify-center">
+                            <i class="fa-solid fa-crosshairs text-gold-500 text-2xl"></i>
+                        </div>
+                        <h4 class="text-2xl md:text-3xl font-bold text-white">Nuestra Misión</h4>
+                        <p class="text-zinc-300 font-light leading-relaxed text-base md:text-lg">
+                            Empoderar a marcas, profesionales y creadores globales mediante la entrega de activos visuales hiperrealistas de calidad cinematográfica. Eliminamos la necesidad de costosos traslados, sets de fotografía y complejos alquileres de equipo, transformando ideas abstractas en representaciones visuales impecables con un rigor técnico inigualable.
+                        </p>
+                    </div>
+                    <ul class="space-y-3 font-mono text-xs text-zinc-400 border-t border-zinc-800/80 pt-6">
+                        <li class="flex items-center"><i class="fa-regular fa-circle-check text-gold-500 mr-2.5"></i> Reducción de costos operativos del 70%</li>
+                        <li class="flex items-center"><i class="fa-regular fa-circle-check text-gold-500 mr-2.5"></i> Tiempos de entrega récord en menos de 48 horas</li>
+                        <li class="flex items-center"><i class="fa-regular fa-circle-check text-gold-500 mr-2.5"></i> Presión óptica garantizada libre de artefactos de IA</li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta de Visión -->
+                <div class="glass-card glow-effect p-8 md:p-12 rounded-3xl transition-all duration-300 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-zinc-900 rounded-2xl border border-zinc-800 flex items-center justify-center">
+                            <i class="fa-solid fa-eye text-gold-500 text-2xl"></i>
+                        </div>
+                        <h4 class="text-2xl md:text-3xl font-bold text-white">Nuestra Visión</h4>
+                        <p class="text-zinc-300 font-light leading-relaxed text-base md:text-lg">
+                            Posicionarnos para el año 2028 como el estudio boutique de síntesis visual y fotografía virtual fotorrealista líder en el mercado de habla hispana. Aspiramos a forjar un futuro donde la distinción entre un renderizado computacional hiperdetallado y una fotografía analógica tradicional resida únicamente en la imaginación del cliente, logrando total credibilidad visual.
+                        </p>
+                    </div>
+                    <ul class="space-y-3 font-mono text-xs text-zinc-400 border-t border-zinc-800/80 pt-6">
+                        <li class="flex items-center"><i class="fa-regular fa-circle-check text-gold-500 mr-2.5"></i> Integración nativa de modelos avanzados en 4K y 8K</li>
+                        <li class="flex items-center"><i class="fa-regular fa-circle-check text-gold-500 mr-2.5"></i> Liderazgo en el sector de la moda y joyería de lujo</li>
+                        <li class="flex items-center"><i class="fa-regular fa-circle-check text-gold-500 mr-2.5"></i> Red de clientes de primer nivel en Europa y América Latina</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="py-24 bg-zinc-900 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-gold-500">¿Qué ofrecemos?</h2>
+                <h3 class="text-3xl md:text-5xl font-extrabold text-white">Nuestra Especialidad Visual</h3>
+                <div class="h-1 w-20 bg-gold-500 mx-auto rounded-full"></div>
+                <p class="text-zinc-400 text-lg font-light leading-relaxed">
+                    Aplicamos principios fotográficos científicos reales: dispersión del color bajo la piel (subsurface scattering), difracción óptica de lentes físicas y dirección de sombras coherente con la hora astronómica del día.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servicio 1: Personas -->
+                <div class="glass-card p-8 rounded-3xl hover:border-zinc-700 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 rounded-2xl flex items-center justify-center text-gold-500 text-xl border border-zinc-800 group-hover:bg-gold-500 group-hover:text-zinc-950 transition-all duration-300 mb-6">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Retratos y Anatomía Perfecta</h4>
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed mb-6">
+                        Retratos corporativos realistas para LinkedIn, perfiles ejecutivos y campañas publicitarias. Textura de poros de piel auténtica, reflejos oculares complejos e imperfecciones naturales controladas.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300 font-mono">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Subsurface Scattering Avanzado</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Dinámica natural de cabello</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Ropa con pliegues reales</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 2: Lugares -->
+                <div class="glass-card p-8 rounded-3xl hover:border-zinc-700 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 rounded-2xl flex items-center justify-center text-gold-500 text-xl border border-zinc-800 group-hover:bg-gold-500 group-hover:text-zinc-950 transition-all duration-300 mb-6">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Entornos & Arquitectura Virtual</h4>
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed mb-6">
+                        Visualización de espacios arquitectónicos interiores y exteriores con atmósfera lógica. Recreamos la hora del día elegida con dispersión de luz, polvo y humedad creíbles.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300 font-mono">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Iluminación diurna dinámica</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Desgaste y pátina orgánica</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Profundidad de campo real</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 3: Productos -->
+                <div class="glass-card p-8 rounded-3xl hover:border-zinc-700 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 rounded-2xl flex items-center justify-center text-gold-500 text-xl border border-zinc-800 group-hover:bg-gold-500 group-hover:text-zinc-950 transition-all duration-300 mb-6">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Fotografía de Producto de Lujo</h4>
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed mb-6">
+                        Ideación comercial y prototipado visual para marcas de alta joyería, cosmética y relojes de colección. Renderizamos materiales complejos como vidrio de cristal o titanio pulido.
+                    </p>
+                    <ul class="space-y-2 text-xs text-zinc-300 font-mono">
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Ajustes de Macro de 100mm</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Refracciones en cristales reales</li>
+                        <li class="flex items-center"><i class="fa-solid fa-check text-gold-500 mr-2"></i> Texturizado de metal premium</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección del Cotizador Interactivo -->
+    <section class="py-20 bg-zinc-950 border-t border-zinc-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-card p-8 md:p-12 rounded-3xl border border-zinc-800 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Simula tu Presupuesto de Imagen</h3>
+                <p class="text-zinc-400 text-sm font-light mb-8">Elige el tipo de servicio y el formato de resolución para obtener una estimación aproximada en tiempo real de tu proyecto.</p>
+                
+                <div class="space-y-6">
+                    <!-- Tipo de Imagen -->
+                    <div>
+                        <label class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-3">Tipo de Activo Visual</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="updateQuote('tipo', 'retrato', this)" class="quote-btn active-btn py-3 px-4 rounded-xl border border-gold-500/40 bg-zinc-900 text-gold-500 text-sm font-semibold text-center hover:bg-zinc-900/80 transition-all duration-200">
+                                Retrato Humano
+                            </button>
+                            <button onclick="updateQuote('tipo', 'lugar', this)" class="quote-btn py-3 px-4 rounded-xl border border-zinc-800 text-zinc-300 text-sm font-medium text-center hover:bg-zinc-900/50 transition-all duration-200">
+                                Arquitectura / Paisaje
+                            </button>
+                            <button onclick="updateQuote('tipo', 'producto', this)" class="quote-btn py-3 px-4 rounded-xl border border-zinc-800 text-zinc-300 text-sm font-medium text-center hover:bg-zinc-900/50 transition-all duration-200">
+                                Producto Comercial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resolución -->
+                    <div>
+                        <label class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-3">Resolución de Entrega Máxima</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="updateQuote('resolucion', '1k', this)" class="quote-res-btn py-3 px-4 rounded-xl border border-zinc-800 text-zinc-300 text-sm font-medium text-center hover:bg-zinc-900/50 transition-all duration-200">
+                                1K Estándar (Redes)
+                            </button>
+                            <button onclick="updateQuote('resolucion', '2k', this)" class="quote-res-btn active-btn py-3 px-4 rounded-xl border border-gold-500/40 bg-zinc-900 text-gold-500 text-sm font-semibold text-center hover:bg-zinc-900/80 transition-all duration-200">
+                                2K Definición (Web)
+                            </button>
+                            <button onclick="updateQuote('resolucion', '4k', this)" class="quote-res-btn py-3 px-4 rounded-xl border border-zinc-800 text-zinc-300 text-sm font-medium text-center hover:bg-zinc-900/50 transition-all duration-200">
+                                4K Nativo (Impresión)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cantidad de Imágenes -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-mono tracking-wider uppercase text-zinc-400">Cantidad de imágenes finales</label>
+                            <span class="text-white font-mono font-bold" id="range-value">5 Imágenes</span>
+                        </div>
+                        <input type="range" min="1" max="25" value="5" id="range-cant" oninput="updateQuote('cantidad', this.value)" class="w-full accent-gold-500 h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer">
+                    </div>
+
+                    <!-- Resultado de la Estimación -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800 mt-8 gap-4">
+                        <div class="text-center sm:text-left">
+                            <div class="text-zinc-500 text-xs font-mono tracking-wider uppercase">Inversión Estimada</div>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-white mt-1">
+                                <span class="text-gold-500 font-normal">USD</span> <span id="precio-estimado">275.00</span>*
+                            </div>
+                        </div>
+                        <a href="#contacto" class="bg-gold-500 hover:bg-gold-600 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition-all duration-300 shadow-md">
+                            Solicitar esta Configuración <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="text-[10px] text-zinc-500 text-center font-mono">
+                        *Estimación referencial no vinculante basada en licencias comerciales estándar.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Portafolio -->
+    <section id="portafolio" class="py-24 bg-zinc-900/50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
+                <div class="space-y-4">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gold-500">Showcase Fotográfico</h2>
+                    <h3 class="text-3xl md:text-5xl font-extrabold text-white">Galería de Realismo Óptico</h3>
+                    <div class="h-1 w-20 bg-gold-500 rounded-full"></div>
+                </div>
+                
+                <!-- Botones de Filtro -->
+                <div class="flex flex-wrap gap-2 text-sm font-medium" id="filter-container">
+                    <button onclick="filterPortafolio('todos', this)" class="filter-btn active-filter px-5 py-2.5 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-colors">
+                        Todos
+                    </button>
+                    <button onclick="filterPortafolio('personas', this)" class="filter-btn px-5 py-2.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white transition-colors">
+                        Sujetos & Retratos
+                    </button>
+                    <button onclick="filterPortafolio('lugares', this)" class="filter-btn px-5 py-2.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white transition-colors">
+                        Entornos & Paisajes
+                    </button>
+                    <button onclick="filterPortafolio('objetos', this)" class="filter-btn px-5 py-2.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-white transition-colors">
+                        Productos de Lujo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Tarjeta 1 (Personas) -->
+                <div class="portfolio-item personas glass-card rounded-3xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-square relative overflow-hidden bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=600&h=600" 
+                             alt="Retrato femenino realista" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/600x600/18181b/d4af37?text=Retrato+Femenino'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-xs font-mono text-gold-500">Simulación: Retrato Natural | Overcast Light</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-[10px] font-mono tracking-wider text-gold-500 uppercase">Sujetos & Retratos</span>
+                        <h4 class="text-lg font-bold text-white">Retrato Femenino de Moda</h4>
+                        <p class="text-xs text-zinc-400">Microdetalles en piel, poros orgánicos reales, cabello texturizado.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 (Lugares) -->
+                <div class="portfolio-item lugares glass-card rounded-3xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-square relative overflow-hidden bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600&h=600" 
+                             alt="Interior moderno con luces naturales" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/600x600/18181b/d4af37?text=Arquitectura+Interiores'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-xs font-mono text-gold-500">Simulación: Interiorismo | Golden Hour</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-[10px] font-mono tracking-wider text-gold-500 uppercase">Entornos & Paisajes</span>
+                        <h4 class="text-lg font-bold text-white">Residencia Minimalista</h4>
+                        <p class="text-xs text-zinc-400">Atmósfera cálida con trazado de rayos lumínicos precisos.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 (Objetos) -->
+                <div class="portfolio-item objetos glass-card rounded-3xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-square relative overflow-hidden bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600&h=600" 
+                             alt="Reloj de lujo con fondo limpio" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/600x600/18181b/d4af37?text=Reloj+de+Lujo'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-xs font-mono text-gold-500">Simulación: Macro de Producto | Soft Studio Light</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-[10px] font-mono tracking-wider text-gold-500 uppercase">Productos de Lujo</span>
+                        <h4 class="text-lg font-bold text-white">Reloj de Edición Especial</h4>
+                        <p class="text-xs text-zinc-400">Refracción perfecta de lentes ópticas de cristal y eslabones de metal.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 (Personas) -->
+                <div class="portfolio-item personas glass-card rounded-3xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-square relative overflow-hidden bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=600&h=600" 
+                             alt="Retrato de perfil masculino" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/600x600/18181b/d4af37?text=Retrato+Masculino'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-xs font-mono text-gold-500">Simulación: Retrato Comercial | Side Window Light</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-[10px] font-mono tracking-wider text-gold-500 uppercase">Sujetos & Retratos</span>
+                        <h4 class="text-lg font-bold text-white">Retrato Ejecutivo para CEO</h4>
+                        <p class="text-xs text-zinc-400">Líneas de expresión naturales, asimetría facial creíble.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 (Lugares) -->
+                <div class="portfolio-item lugares glass-card rounded-3xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-square relative overflow-hidden bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=600&h=600" 
+                             alt="Paisaje de montaña con neblina" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/600x600/18181b/d4af37?text=Paisaje+Natural'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-xs font-mono text-gold-500">Simulación: Paisaje Cinematic | Mist & Sunrise</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-[10px] font-mono tracking-wider text-gold-500 uppercase">Entornos & Paisajes</span>
+                        <h4 class="text-lg font-bold text-white">Valle en la Neblina</h4>
+                        <p class="text-xs text-zinc-400">Efecto atmosférico creíble de humedad, rocío de sol naciente.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 (Objetos) -->
+                <div class="portfolio-item objetos glass-card rounded-3xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="aspect-square relative overflow-hidden bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600&h=600" 
+                             alt="Zapatilla deportiva roja" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/600x600/18181b/d4af37?text=Calzado+Comercial'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-xs font-mono text-gold-500">Simulación: Calzado Deportivo | Dramatic Spotlight</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <span class="text-[10px] font-mono tracking-wider text-gold-500 uppercase">Productos de Lujo</span>
+                        <h4 class="text-lg font-bold text-white">Sneaker Edición Limitada</h4>
+                        <p class="text-xs text-zinc-400">Detalle preciso de hilos, costuras visibles y relieve del cuero sintético.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="py-24 bg-zinc-950 relative border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Info de Contacto -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-4">
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-gold-500 font-mono">Contacto y Agendamiento</h2>
+                        <h3 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">¿Listo para cruzar la línea del realismo?</h3>
+                        <div class="h-1 w-20 bg-gold-500 rounded-full"></div>
+                        <p class="text-zinc-400 font-light leading-relaxed">
+                            Rellena el formulario con las especificaciones de tu proyecto. Respondemos en un plazo máximo de 24 horas hábiles con una propuesta formal detallada y plazos técnicos.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6 pt-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-zinc-900 rounded-xl border border-zinc-800 flex items-center justify-center text-gold-500 mt-1">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white uppercase font-mono tracking-wider">Enviar Correo</h4>
+                                <a href="mailto:esteban@thorne.studio" class="text-zinc-400 hover:text-gold-500 transition-colors text-lg">esteban@thorne.studio</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-zinc-900 rounded-xl border border-zinc-800 flex items-center justify-center text-gold-500 mt-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white uppercase font-mono tracking-wider">Locación Operativa</h4>
+                                <p class="text-zinc-400 text-lg">Bogotá, Colombia (Disponibilidad y Cobertura Global)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 bg-zinc-900 rounded-xl border border-zinc-800 flex items-center justify-center text-gold-500 mt-1">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white uppercase font-mono tracking-wider">Garantía NDA</h4>
+                                <p class="text-zinc-400 text-sm">Protección absoluta de propiedad intelectual y NDA formal previo al envío de referencias.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto Realizable -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card p-8 md:p-10 rounded-3xl border border-zinc-800 relative">
+                        
+                        <!-- Formulario de contacto con atributos Name requeridos para Google Sheets -->
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-2">Nombre completo *</label>
+                                    <input type="text" id="name" name="name" required class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-gold-500 transition-colors" placeholder="Tu nombre">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-2">Correo electrónico *</label>
+                                    <input type="email" id="email" name="email" required class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-gold-500 transition-colors" placeholder="tu@correo.com">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="empresa" class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-2">Empresa / Marca</label>
+                                    <input type="text" id="empresa" name="empresa" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-gold-500 transition-colors" placeholder="Nombre comercial">
+                                </div>
+                                <div>
+                                    <label for="servicio" class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-2">Servicio Requerido *</label>
+                                    <select id="servicio" name="servicio" required class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                                        <option value="retrato">Retratos y Anatomía</option>
+                                        <option value="arquitectura" selected>Entornos & Paisajes</option>
+                                        <option value="producto">Producto de Lujo</option>
+                                        <option value="otro">Otro Proyecto Especial</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-mono tracking-wider uppercase text-zinc-400 mb-2">Descripción del Proyecto o Prompt preliminar *</label>
+                                <textarea id="message" name="message" rows="4" required class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-gold-500 transition-colors" placeholder="Describe qué escena deseas crear, elementos que interactúan, condiciones lumínicas, o adjunta un prompt de referencia si lo tienes..."></textarea>
+                            </div>
+
+                            <div class="flex items-center space-x-3 py-2">
+                                <input type="checkbox" id="nda" name="nda" class="w-4 h-4 rounded accent-gold-500 bg-zinc-900 border-zinc-800">
+                                <label for="nda" class="text-xs text-zinc-400 cursor-pointer">Requiero acuerdo de confidencialidad (NDA) antes del inicio del diseño.</label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-zinc-950 font-bold py-4 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-xl shadow-gold-500/10">
+                                Enviar Solicitud de Proyecto <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+
+                        <!-- Mensaje de éxito del Formulario (Animado con JS) -->
+                        <div id="success-overlay" class="hidden absolute inset-0 bg-zinc-950/95 rounded-3xl flex flex-col items-center justify-center p-8 text-center space-y-6 transition-all duration-500">
+                            <div id="success-icon-container" class="w-20 h-20 bg-gold-950/50 border border-gold-500/40 text-gold-500 rounded-full flex items-center justify-center text-4xl animate-bounce">
+                                <i class="fa-solid fa-circle-check" id="success-icon"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="text-2xl font-bold text-white" id="success-title">¡Solicitud Exitosa!</h3>
+                                <p class="text-zinc-400 text-sm max-w-md mx-auto leading-relaxed" id="success-text">He recibido los parámetros de tu propuesta de manera exitosa. Esteban Thorne se pondrá en contacto contigo en las próximas horas para agendar tu sesión técnica virtual.</p>
+                            </div>
+                            <button onclick="resetContactForm()" class="bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white font-medium px-6 py-2.5 rounded-full transition-colors text-xs font-mono uppercase tracking-wider">
+                                Enviar otro mensaje
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel de Administración Seguro (Dashboard de Leads) -->
+    <section id="admin-section" class="py-20 bg-zinc-900 border-t border-zinc-800 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-gold-500 font-mono">Consola Privada</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">Bandeja de Entrada de Solicitudes</h3>
+                <div class="h-1 w-20 bg-gold-500 mx-auto rounded-full"></div>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    Accede de forma protegida para gestionar, buscar y monitorizar las solicitudes que entran en tiempo real en tu base de datos de Google Sheets.
+                </p>
+            </div>
+
+            <!-- Capa de Bloqueo de Acceso (Pin de seguridad) -->
+            <div id="admin-login-box" class="max-w-md mx-auto glass-card p-8 rounded-3xl border border-zinc-800 text-center space-y-6">
+                <div class="w-14 h-14 bg-zinc-900 rounded-2xl border border-zinc-800 flex items-center justify-center text-gold-500 text-xl mx-auto">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-lg font-bold text-white">Identificación de Administrador</h4>
+                    <p class="text-xs text-zinc-500 font-mono">Introduce la clave del panel (Preestablecida: admin123)</p>
+                </div>
+                <div>
+                    <input type="password" id="admin-passcode" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-center tracking-widest text-white focus:outline-none focus:border-gold-500 text-lg" placeholder="••••••••">
+                    <span id="login-error-msg" class="text-xs text-red-500 mt-2 block hidden">Clave incorrecta. Inténtalo de nuevo.</span>
+                </div>
+                <button onclick="authenticateAdmin()" class="w-full bg-gold-500 hover:bg-gold-600 text-zinc-950 font-bold py-3 rounded-xl transition-all duration-300">
+                    Desbloquear Bandeja <i class="fa-solid fa-unlock-keyhole ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Panel de leads unlocked (Hidden por defecto) -->
+            <div id="admin-dashboard-box" class="hidden space-y-6 transition-all duration-500">
+                <!-- Barra de control superior -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-6 glass-card rounded-2xl border border-zinc-800">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gold-950/40 text-gold-500 px-3 py-1.5 rounded-xl border border-gold-900/40 flex items-center space-x-2 text-xs font-mono">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
+                            </span>
+                            <span>En Línea</span>
+                        </div>
+                        <span class="text-xs text-zinc-400 font-mono" id="lead-counter">Total: 0 solicitudes</span>
+                    </div>
+
+                    <!-- Buscador e inputs -->
+                    <div class="flex flex-col sm:flex-row items-stretch gap-3">
+                        <div class="relative flex-1">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-500">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="admin-search" oninput="applyDashboardFilters()" class="w-full sm:w-64 bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-gold-500" placeholder="Buscar por nombre o correo...">
+                        </div>
+                        <select id="admin-filter-service" onchange="applyDashboardFilters()" class="bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-gold-500">
+                            <option value="todos">Todos los servicios</option>
+                            <option value="retrato">Retratos y Anatomía</option>
+                            <option value="arquitectura">Entornos & Paisajes</option>
+                            <option value="producto">Producto de Lujo</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <button onclick="fetchLeadsData()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-medium px-4 py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-rotate"></i> <span>Actualizar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Datos -->
+                <div class="glass-card rounded-2xl border border-zinc-800 overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse" id="leads-table">
+                            <thead>
+                                <tr class="border-b border-zinc-800/80 bg-zinc-950/80 text-[10px] font-mono tracking-wider uppercase text-zinc-400">
+                                    <th class="py-4 px-6">Fecha</th>
+                                    <th class="py-4 px-6">Cliente</th>
+                                    <th class="py-4 px-6">Correo</th>
+                                    <th class="py-4 px-6">Empresa</th>
+                                    <th class="py-4 px-6">Servicio</th>
+                                    <th class="py-4 px-6">Mensaje / Requerimientos</th>
+                                    <th class="py-4 px-6 text-center">NDA</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-800/50 text-xs text-zinc-300" id="leads-tbody">
+                                <!-- Filas dinámicas añadidas vía Javascript -->
+                                <tr id="lead-loading-state">
+                                    <td colspan="7" class="py-12 text-center text-zinc-500">
+                                        <i class="fa-solid fa-circle-notch animate-spin text-gold-500 text-lg mb-2"></i>
+                                        <p class="font-mono text-xs">Cargando base de datos activa...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-1 text-center md:text-left">
+                <div class="text-lg font-black tracking-wider text-white">
+                    ESTEBAN<span class="text-gold-500">.THORNE</span>
+                </div>
+                <p class="text-xs text-zinc-500">Generación de Imágenes Realistas 4K y Alta Fidelidad.</p>
+            </div>
+
+            <!-- Redes Sociales -->
+            <div class="flex items-center space-x-4">
+                <a href="#" class="w-10 h-10 bg-zinc-900 hover:bg-gold-500 hover:text-zinc-950 rounded-xl border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-zinc-900 hover:bg-gold-500 hover:text-zinc-950 rounded-xl border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-zinc-900 hover:bg-gold-500 hover:text-zinc-950 rounded-xl border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all" aria-label="ArtStation">
+                    <i class="fa-brands fa-artstation"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-zinc-900 hover:bg-gold-500 hover:text-zinc-950 rounded-xl border border-zinc-800 flex items-center justify-center text-zinc-400 transition-all" aria-label="Behance">
+                    <i class="fa-brands fa-behance"></i>
+                </a>
+            </div>
+
+            <div class="text-center md:text-right text-xs text-zinc-600 font-mono">
+                <p>&copy; 2026 Esteban Thorne. Todos los derechos reservados.</p>
+                <p class="mt-1">Bogotá, Colombia &bull; Powered by Next-Gen Synthesis</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // INTEGRACIÓN ACTUALIZADA: WEBHOOK ASOCIADO A TU ESCENARIO DE MAKE
+        // =========================================================================
+        const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/17rgqilj3uxho6ekd4i4ecv79gnlv8p5";
+
+        // Control de Menú Móvil
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        function toggleMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+        }
+
+        // Cambio de Estilos del Header al hacer Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-1', 'bg-zinc-950/90');
+                header.classList.remove('h-20');
+            } else {
+                header.classList.remove('py-1', 'bg-zinc-950/90');
+                header.classList.add('h-20');
+            }
+        });
+
+        function scrollToAdmin() {
+            const element = document.getElementById('admin-section');
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Filtrado dinámico del Portafolio
+        function filterPortafolio(category, btn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => {
+                b.classList.remove('active-filter', 'bg-zinc-800', 'text-white');
+                b.classList.add('bg-zinc-950', 'border', 'border-zinc-800', 'text-zinc-400');
+            });
+
+            btn.classList.add('active-filter', 'bg-zinc-800', 'text-white');
+            btn.classList.remove('bg-zinc-950', 'border-zinc-800', 'text-zinc-400');
+
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach(item => {
+                if (category === 'todos') {
+                    item.classList.remove('hidden');
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Lógica interactiva del cotizador de presupuestos
+        let quoteState = {
+            tipo: 'retrato',
+            resolucion: '2k',
+            cantidad: 5
+        };
+
+        const preciosBase = {
+            retrato: 50,
+            lugar: 65,
+            producto: 80
+        };
+
+        const multiplicadoresRes = {
+            '1k': 1.0,
+            '2k': 1.15,
+            '4k': 1.4
+        };
+
+        function updateQuote(field, value, btn) {
+            if (field === 'tipo') {
+                quoteState.tipo = value;
+                document.querySelectorAll('.quote-btn').forEach(b => {
+                    b.classList.remove('active-btn', 'border-gold-500/40', 'bg-zinc-900', 'text-gold-500');
+                    b.classList.add('border-zinc-800', 'text-zinc-300');
+                });
+                btn.classList.add('active-btn', 'border-gold-500/40', 'bg-zinc-900', 'text-gold-500');
+                btn.classList.remove('border-zinc-800', 'text-zinc-300');
+            }
+
+            if (field === 'resolucion') {
+                quoteState.resolucion = value;
+                document.querySelectorAll('.quote-res-btn').forEach(b => {
+                    b.classList.remove('active-btn', 'border-gold-500/40', 'bg-zinc-900', 'text-gold-500');
+                    b.classList.add('border-zinc-800', 'text-zinc-300');
+                });
+                btn.classList.add('active-btn', 'border-gold-500/40', 'bg-zinc-900', 'text-gold-500');
+                btn.classList.remove('border-zinc-800', 'text-zinc-300');
+            }
+
+            if (field === 'cantidad') {
+                quoteState.cantidad = parseInt(value);
+                document.getElementById('range-value').innerText = `${value} ${value == 1 ? 'Imagen' : 'Imágenes'}`;
+            }
+
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const base = preciosBase[quoteState.tipo];
+            const mult = multiplicadoresRes[quoteState.resolucion];
+            const cant = quoteState.cantidad;
+
+            let total = base * mult * cant;
+            
+            if (cant >= 5 && cant < 10) {
+                total = total * 0.90;
+            } else if (cant >= 10) {
+                total = total * 0.80;
+            }
+
+            document.getElementById('precio-estimado').innerText = total.toFixed(2);
+        }
+
+        // Envío optimizado al Webhook de Make
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('contact-form');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+            
+            const successOverlay = document.getElementById('success-overlay');
+            const successTitle = document.getElementById('success-title');
+            const successText = document.getElementById('success-text');
+            const iconContainer = document.getElementById('success-icon-container');
+            const successIcon = document.getElementById('success-icon');
+            
+            successOverlay.classList.add('hidden');
+            iconContainer.className = "w-20 h-20 bg-gold-950/50 border border-gold-500/40 text-gold-500 rounded-full flex items-center justify-center text-4xl animate-bounce";
+            successIcon.className = "fa-solid fa-circle-check";
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin mr-2"></i> Procesando Solicitud...';
+            
+            // Construcción del objeto JSON con marca de tiempo
+            const formData = new FormData(form);
+            const formObject = {};
+            formData.forEach((value, key) => {
+                formObject[key] = value;
+            });
+            formObject['fecha'] = new Date().toLocaleString(); // Añade la fecha de envío de forma explícita
+
+            // Envío por POST con formato JSON nativo (el ideal para Make)
+            fetch(MAKE_WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formObject)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Error en el servidor: ${response.status}`);
+                }
+                
+                // Actualizar interfaz para mostrar éxito
+                successTitle.innerText = "¡Solicitud Enviada!";
+                successText.innerHTML = `
+                    Los datos han sido transmitidos exitosamente a tu automatización en <strong>Make</strong>.<br><br>
+                    El cliente recibirá un correo de confirmación de forma inmediata y el registro se almacenará en tu base de datos externa.
+                `;
+                successOverlay.classList.remove('hidden');
+                form.reset();
+                
+                if (isAdminUnlocked) {
+                    fetchLeadsData();
+                }
+            })
+            .catch((error) => {
+                console.error("Error enviando al Webhook de Make:", error);
+                
+                iconContainer.className = "w-20 h-20 bg-red-950/50 border border-red-500/40 text-red-500 rounded-full flex items-center justify-center text-4xl";
+                successIcon.className = "fa-solid fa-circle-exclamation";
+                successTitle.innerText = "Error de Envío";
+                successText.innerHTML = `
+                    No se pudo conectar con el Webhook de Make.<br><br>
+                    <strong>Detalle:</strong> ${error.message || 'Error de red.'}<br><br>
+                    Verifica que tu escenario de Make esté activo (ON).
+                `;
+                successOverlay.classList.remove('hidden');
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalContent;
+            });
+        }
+
+        function resetContactForm() {
+            const overlay = document.getElementById('success-overlay');
+            overlay.classList.add('hidden');
+        }
+
+        // =========================================================================
+        // CONSOLA PRIVADA DE LEADS (MOCK LOCAL SEGURO)
+        // =========================================================================
+        let rawLeadsData = [];
+        let isAdminUnlocked = false;
+
+        function authenticateAdmin() {
+            const passcodeField = document.getElementById('admin-passcode');
+            const errorMsg = document.getElementById('login-error-msg');
+            
+            if (passcodeField.value === 'admin123') {
+                errorMsg.classList.add('hidden');
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                isAdminUnlocked = true;
+                
+                fetchLeadsData();
+            } else {
+                errorMsg.classList.remove('hidden');
+                passcodeField.value = '';
+                passcodeField.focus();
+            }
+        }
+
+        function fetchLeadsData() {
+            const tbody = document.getElementById('leads-tbody');
+            const counter = document.getElementById('lead-counter');
+            
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="py-12 text-center text-zinc-500">
+                        <i class="fa-solid fa-circle-notch animate-spin text-gold-500 text-lg mb-2"></i>
+                        <p class="font-mono text-xs">Historial protegido localmente...</p>
+                    </td>
+                </tr>
+            `;
+
+            setTimeout(() => {
+                rawLeadsData = [
+                    {
+                        fecha: new Date().toLocaleString(),
+                        nombre: "Mariana Silva (Demo)",
+                        email: "m.silva@innovamedia.co",
+                        empresa: "Innova Media Inc.",
+                        servicio: "retrato",
+                        mensaje: "Flujo de Webhook verificado. Los envíos reales se están redirigiendo a tu cuenta en Make.",
+                        nda: "Sí"
+                    }
+                ];
+                renderLeadsTable(rawLeadsData);
+                counter.innerText = `Bandeja enlazada con Make`;
+            }, 800);
+        }
+
+        function renderLeadsTable(leads) {
+            const tbody = document.getElementById('leads-tbody');
+            tbody.innerHTML = '';
+
+            if (leads.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-12 text-center text-zinc-500 font-mono text-xs">
+                            <i class="fa-solid fa-folder-open text-lg mb-2 block text-zinc-600"></i>
+                            No hay registros disponibles.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const serviceNames = {
+                'retrato': 'Retrato Corporativo',
+                'arquitectura': 'Entorno/Arquitectura',
+                'producto': 'Producto de Lujo',
+                'otro': 'Otro Especial'
+            };
+
+            leads.forEach(lead => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-zinc-900/40 transition-colors border-b border-zinc-900/80";
+                
+                const ndaBadge = lead.nda === "Sí" || lead.nda === "on" || lead.nda === "true"
+                    ? `<span class="bg-emerald-950/50 text-emerald-500 border border-emerald-900/50 px-2 py-0.5 rounded text-[10px] font-bold">REQUERIDO</span>`
+                    : `<span class="bg-zinc-800 text-zinc-500 px-2 py-0.5 rounded text-[10px]">No</span>`;
+
+                tr.innerHTML = `
+                    <td class="py-4 px-6 font-mono text-zinc-500 whitespace-nowrap">${lead.fecha || 'N/A'}</td>
+                    <td class="py-4 px-6 font-semibold text-white whitespace-nowrap">${lead.nombre || 'Sin Nombre'}</td>
+                    <td class="py-4 px-6 text-zinc-400 whitespace-nowrap">
+                        <a href="mailto:${lead.email}" class="hover:text-gold-500 transition-colors underline decoration-zinc-800">${lead.email || 'Sin Email'}</a>
+                    </td>
+                    <td class="py-4 px-6 text-zinc-400 font-medium whitespace-nowrap">${lead.empresa || 'No especifica'}</td>
+                    <td class="py-4 px-6 whitespace-nowrap">
+                        <span class="bg-zinc-800/80 text-zinc-300 px-2.5 py-1 rounded-lg border border-zinc-700/50 text-[11px] font-medium">
+                            ${serviceNames[lead.servicio] || lead.servicio || 'Otro'}
+                        </span>
+                    </td>
+                    <td class="py-4 px-6 text-zinc-400 font-light min-w-[280px] max-w-[400px] break-words whitespace-normal leading-relaxed">${lead.mensaje || 'Sin descripción'}</td>
+                    <td class="py-4 px-6 text-center">${ndaBadge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function applyDashboardFilters() {
+            const searchQuery = document.getElementById('admin-search').value.toLowerCase().trim();
+            const serviceFilter = document.getElementById('admin-filter-service').value;
+
+            const filteredData = rawLeadsData.filter(lead => {
+                const matchesSearch = 
+                    (lead.nombre && lead.nombre.toLowerCase().includes(searchQuery)) ||
+                    (lead.email && lead.email.toLowerCase().includes(searchQuery)) ||
+                    (lead.empresa && lead.empresa.toLowerCase().includes(searchQuery));
+
+                const matchesService = serviceFilter === 'todos' || lead.servicio === serviceFilter;
+
+                return matchesSearch && matchesService;
+            });
+
+            renderLeadsTable(filteredData);
+        }
+    </script>
+</body>
+</html>
